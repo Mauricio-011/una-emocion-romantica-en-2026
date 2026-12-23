@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una emoción romántica 2026</title>
+<style>
+:root{--ink:#38291f;--brown:#513a2b;--wine:#713e43;--gold:#a88750;--paper:#efe2c9;--cream:#f8f0e2;--sage:#78806b;--rose:#b77f78}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:#e8d8bc;color:var(--ink);line-height:1.7}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh;display:none;position:relative;overflow:hidden}
+.screen.active{display:flex}
+#cover{align-items:center;justify-content:center;text-align:center;padding:58px 24px;background:linear-gradient(90deg,rgba(24,16,12,.50),rgba(30,20,14,.34) 48%,rgba(24,16,12,.58)),url('https://media.easy-peasy.ai/51df563e-1ddc-4ec5-8896-f9a1c1b34269/44c581e2-bc0a-40bb-895b-1e5bafcf2c0f.png') center/cover}
+.cover-frame{position:relative;width:min(100%,1000px);padding:56px 44px 48px;border:1px solid rgba(238,220,183,.8);outline:1px solid rgba(168,135,80,.72);outline-offset:9px;background:rgba(38,25,17,.58);box-shadow:0 18px 60px #130d09aa}
+.cover-frame:before,.cover-frame:after{content:"";position:absolute;width:74px;height:74px;border-color:#d6bb87;border-style:solid;opacity:.85}
+.cover-frame:before{top:13px;left:13px;border-width:1px 0 0 1px}
+.cover-frame:after{bottom:13px;right:13px;border-width:0 1px 1px 0}
+.cover-frame .side-line{position:absolute;top:50%;width:44px;height:1px;background:#d6bb87}
+.cover-frame .side-line.left{left:-58px}.cover-frame .side-line.right{right:-58px}
+.kicker{text-transform:uppercase;letter-spacing:4px;font:11px Arial,sans-serif;color:#e5cda4}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.08;letter-spacing:1px;margin:22px auto 16px;max-width:850px;color:#fff4df;text-shadow:0 3px 20px #000}
+h1 span{color:#e5c79a;font-style:italic}
+.tagline{font-style:italic;color:#f1e2ca;font-size:clamp(16px,2.2vw,21px)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:#d9bd8c;margin:19px auto;letter-spacing:0;font-size:17px}
+.ornament:before,.ornament:after{content:"";display:block;width:82px;height:1px;background:linear-gradient(90deg,transparent,#d9bd8c)}
+.ornament:after{transform:rotate(180deg)}
+.student-info{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:30px auto 28px;max-width:760px}
+.info-card{padding:12px 22px;border:1px solid rgba(226,204,165,.65);background:rgba(245,231,207,.12);min-width:245px}
+.info-card small{display:block;color:#e1c28e;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.info-card strong{font-size:15px;font-weight:normal;color:#fff7e9}
+.primary{border:1px solid #d5b77f;background:linear-gradient(120deg,#765044,#9a6b52);color:#fff7e9;padding:14px 34px;letter-spacing:2px;font:12px Arial,sans-serif;text-transform:uppercase;box-shadow:0 8px 24px #160e09a0;transition:.25s}
+.primary:hover{transform:translateY(-3px);filter:brightness(1.12)}
+#menu{align-items:center;justify-content:center;padding:76px 28px;background-color:#eee1c8;background-image:radial-gradient(ellipse at 12% 15%,#d7c5a5 0,transparent 30%),radial-gradient(ellipse at 90% 86%,#d5c1a6 0,transparent 33%),linear-gradient(135deg,#f7efdf,#e9dbc0 55%,#f4ead7)}
+#menu:before{content:"";position:absolute;inset:20px;border:1px solid #a88750;outline:1px solid #a8875040;outline-offset:5px;pointer-events:none}
+#menu:after{content:"";position:absolute;inset:34px;background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(115,81,52,.035) 35px 36px);pointer-events:none}
+.menu-inner{width:min(100%,1050px);text-align:center;position:relative;z-index:1}
+.menu-overline{font:11px Arial,sans-serif;letter-spacing:4px;color:#80613e;text-transform:uppercase}
+.menu-inner h2{font-size:clamp(34px,5vw,54px);font-weight:normal;margin:12px 0 8px;color:#4d3528}
+.menu-inner h2 em{color:#8b5550}
+.menu-rule{width:min(300px,70%);height:1px;background:linear-gradient(90deg,transparent,#a88750,transparent);margin:20px auto 30px;position:relative}
+.menu-rule:after{content:"";position:absolute;width:7px;height:7px;border:1px solid #a88750;background:#eee1c8;transform:rotate(45deg);left:calc(50% - 4px);top:-4px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.menu-card{position:relative;min-height:225px;padding:24px 18px;border:1px solid #a88750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;transition:.25s;overflow:hidden;color:#3c2b21;box-shadow:0 10px 24px #5e43221c}
+.menu-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(86,61,41,.25);pointer-events:none}
+.menu-card:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(103,75,50,.18);border-radius:50%;right:-62px;bottom:-62px}
+.menu-card:nth-child(1){background:linear-gradient(145deg,#f7efdf,#e7d5b7);border-color:#ad8956}
+.menu-card:nth-child(2){background:linear-gradient(145deg,#e8e5d7,#cbd0bd);border-color:#7c826c}
+.menu-card:nth-child(3){background:linear-gradient(145deg,#f0ded5,#d8b8a9);border-color:#9c6a61}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 16px 30px #5e432238}
+.number{font:10px Arial,sans-serif;letter-spacing:3px;color:#856741;border-bottom:1px solid #b89a6b;padding-bottom:7px;width:44px}
+.menu-card:nth-child(2) .number{color:#68745e;border-color:#8f9a80}
+.menu-card:nth-child(3) .number{color:#8a514b;border-color:#ad7c70}
+.menu-card h3{font-size:24px;letter-spacing:2px;font-weight:normal;color:#493327}
+.menu-card:nth-child(2) h3{color:#414c3b}.menu-card:nth-child(3) h3{color:#70443f}
+.card-rule{width:48px;height:1px;background:#ad8956}
+.menu-card:nth-child(2) .card-rule{background:#7c826c}.menu-card:nth-child(3) .card-rule{background:#9c6a61}
+
+/* Ilustraciones visibles de biblioteca antigua para el menú */
+.menu-inner{overflow:visible}
+.library-books{position:absolute;top:185px;width:150px;height:285px;z-index:0;pointer-events:none;filter:drop-shadow(4px 10px 8px #4d392b35)}
+.library-left{left:-160px}
+.library-right{right:-160px}
+.old-book{position:absolute;bottom:15px;width:43px;border:1px solid #76583c;border-radius:4px 5px 5px 3px;box-shadow:inset 5px 0 0 #ffffff35,inset -4px 0 0 #35251d25,3px 4px 5px #44301f38;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(-8deg)}
+.old-book:before,.old-book:after{content:"";position:absolute;left:5px;right:5px;height:2px;border-top:1px solid #ead8b5a8;border-bottom:1px solid #ead8b56b}
+.old-book:before{top:12px}.old-book:after{bottom:12px}
+.old-book span{font:9px Georgia,serif;letter-spacing:2px;color:#f4e4c4;text-shadow:0 1px #46301d}
+.book-a{height:150px;left:6px;background:linear-gradient(90deg,#654238,#9c6a51 35%,#76503f)}
+.book-b{height:185px;left:52px;bottom:0;background:linear-gradient(90deg,#555c43,#8b8d68 35%,#626b4c);transform:rotate(3deg)}
+.book-c{height:132px;left:98px;background:linear-gradient(90deg,#9b7447,#c09a65 35%,#8d653e);transform:rotate(7deg)}
+.book-d{height:166px;right:8px;background:linear-gradient(90deg,#74464a,#a96e70 35%,#75484b);transform:rotate(7deg)}
+.book-e{height:137px;right:55px;bottom:0;background:linear-gradient(90deg,#5d5945,#91835e 35%,#686047);transform:rotate(-3deg)}
+.paper-roll{position:absolute;left:5px;top:0;width:95px;height:72px;background:linear-gradient(135deg,#fff5df,#d9c49b);border:1px solid #b39a70;border-radius:3px 10px 5px 8px;transform:rotate(-13deg);box-shadow:2px 5px 8px #4d392b25}
+.paper-roll:before{content:"";position:absolute;left:13px;right:13px;top:17px;height:1px;background:#a78a61;box-shadow:0 9px #a78a61,0 18px #a78a61,0 27px #a78a61}
+.paper-roll:after{content:"";position:absolute;right:-5px;top:-3px;width:13px;height:76px;border-radius:8px;background:#cbb58d;border:1px solid #aa9063}
+.quill{position:absolute;right:22px;top:1px;width:9px;height:140px;background:linear-gradient(90deg,#8b704b,#e5d1a5,#8b704b);border-radius:100% 0 100% 0;transform:rotate(28deg);box-shadow:1px 2px 3px #4d392b40}
+.quill:before{content:"";position:absolute;top:0;left:-18px;width:35px;height:66px;background:linear-gradient(135deg,#e7d9b8,#a58d68);clip-path:polygon(100% 0,85% 70%,50% 100%,15% 70%,0 0,50% 25%);border:1px solid #8e7654}
+.inkwell{position:absolute;right:38px;top:122px;width:42px;height:38px;border-radius:8px 8px 12px 12px;background:linear-gradient(90deg,#332b27,#76604a,#29231f);border:2px solid #a88a5b}
+.inkwell:before{content:"";position:absolute;left:5px;right:5px;top:-6px;height:8px;border-radius:50%;background:#27201c;border:1px solid #b99a69}
+.loose-page{position:absolute;right:0;bottom:0;width:80px;height:67px;background:#f8efd9;border:1px solid #b9a17a;transform:rotate(9deg);box-shadow:2px 4px 6px #4d392b25;padding:17px 9px}
+.loose-page i{display:block;height:1px;background:#b9a17a;margin:5px 0}
+.open-book{width:150px;height:52px;margin:22px auto 0;position:relative;display:flex;justify-content:center;filter:drop-shadow(0 5px 4px #5b43252a)}
+.open-book span{width:72px;height:42px;background:repeating-linear-gradient(0deg,#f9f0dc 0 8px,#d8c6a5 9px 10px);border:1px solid #a88750;display:block;transform:skewY(9deg);border-radius:3px 0 0 3px}
+.open-book span+span{transform:skewY(-9deg);border-radius:0 3px 3px 0}
+.open-book:after{content:"";position:absolute;top:1px;left:74px;height:42px;width:2px;background:#98764a}
+.menu-grid,.menu-overline,.menu-inner h2,.menu-rule,.menu-foot,.open-book{position:relative;z-index:2}
+@media(max-width:1120px){.library-left{left:-115px}.library-right{right:-115px}.library-books{transform:scale(.82);transform-origin:center}}
+@media(max-width:850px){.library-books{display:none}.open-book{margin-top:20px}}
+
+.menu-foot{margin-top:34px;color:#765c45;font-style:italic;font-size:14px}
+.back{border:1px solid #a88750;background:#f4ead7;color:#5a4030;padding:10px 18px;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.content-screen{display:none;min-height:100vh;padding:54px 22px;background:radial-gradient(circle at 90% 10%,#d8c6a7 0,transparent 25%),#f1e6d2;color:#3e3026}
+.content-screen.active{display:block}
+.content-wrap{max-width:900px;margin:auto}
+.content-wrap h2{font-size:clamp(30px,5vw,48px);color:#754a43;font-weight:normal;margin-bottom:8px}
+.content-wrap .intro{color:#79634d;font-style:italic;margin-bottom:30px}
+.panel{background:rgba(255,250,239,.76);border:1px solid #c8b28e;padding:28px;margin:18px 0;box-shadow:0 7px 20px #60472a0d}
+.panel h3{color:#80613e;font-size:22px;font-weight:normal;margin-bottom:12px}
+.panel p{margin:10px 0}
+.quote{padding:22px;text-align:center;color:#87544e;font-size:22px;font-style:italic;border-top:1px solid #c6a97c;border-bottom:1px solid #c6a97c;margin:22px 0}
+footer{text-align:center;color:#806d59;padding:28px 12px;border-top:1px solid #cdbb9d;margin-top:30px;font-size:13px}
+@media(max-width:980px){.book-stack{opacity:.32}.stack-left{left:-86px}.stack-right{right:-86px}}\n@media(max-width:720px){.book-stack{display:none}.open-book{margin-top:16px}.menu-grid{grid-template-columns:1fr;max-width:420px;margin:auto}.menu-card{min-height:165px}.cover-frame{padding:48px 18px 36px}.student-info{gap:10px}.info-card{width:100%}.cover-frame .side-line{display:none}}
+
+.becquer-portrait{float:right;width:min(34%,260px);margin:4px 0 22px 26px;padding:10px;background:#e7d7bb;border:1px solid #a88750;box-shadow:0 8px 20px #60472a22}
+.becquer-portrait img{display:block;width:100%;height:auto;border:1px solid #c5ad84}
+.becquer-portrait p{font-size:11px;line-height:1.45;color:#6d5943;margin:8px 2px 2px}
+.becquer-portrait a{color:#754a43;text-decoration:underline}
+@media(max-width:620px){.becquer-portrait{float:none;width:min(100%,260px);margin:12px auto 22px}}
+
+</style>
+</head>
+<body>
+<section id="cover" class="screen active">
+  
+  <div class="cover-frame"><span class="side-line left"></span><span class="side-line right"></span>
+    <div class="ornament">—</div>
+    <p class="kicker">Literatura · Romanticismo · 2026</p>
+    <h1>UNA EMOCIÓN<br><span>ROMÁNTICA</span> 2026</h1>
+    <p class="tagline">Los sentimientos no entienden de épocas</p>
+    <div class="ornament">—</div>
+    <div class="student-info">
+      <div class="info-card"><small>Trabajo realizado por</small><strong>Mauricio Martínez Castellanos</strong></div>
+      <div class="info-card"><small>Curso</small><strong>4.º ESO · Grupo B</strong></div>
+    </div>
+    <button class="primary" onclick="showScreen('menu')">Explorar proyecto</button>
+    <div class="ornament">—</div>
+  </div>
+</section>
+
+<section id="menu" class="screen">
+ <div class="menu-inner">
+  <div class="library-books library-left" aria-hidden="true">
+    <div class="old-book book-a"><span>POESÍA</span></div>
+    <div class="old-book book-b"><span>RIMAS</span></div>
+    <div class="old-book book-c"><span>LEYENDAS</span></div>
+    <div class="paper-roll"></div>
+  </div>
+  <div class="library-books library-right" aria-hidden="true">
+    <div class="quill"></div>
+    <div class="inkwell"></div>
+    <div class="old-book book-d"><span>BÉCQUER</span></div>
+    <div class="old-book book-e"><span>1836</span></div>
+    <div class="loose-page"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <p class="menu-overline">Gustavo Adolfo Bécquer</p>
+  <h2>Un viaje por el <em>Romanticismo</em></h2>
+  <div class="menu-rule">❧ ✦ ❧</div>
+  <div class="menu-grid">
+   <button class="menu-card" onclick="showScreen('rimas')"><span class="number">01</span><span class="card-rule"></span><h3>RIMAS</h3></button>
+   <button class="menu-card" onclick="showScreen('leyendas')"><span class="number">02</span><span class="card-rule"></span><h3>LEYENDAS</h3></button>
+   <button class="menu-card" onclick="showScreen('becquer')"><span class="number">03</span><span class="card-rule"></span><h3>BÉCQUER HOY</h3></button>
+  </div>
+  <div class="open-book" aria-hidden="true"><span></span><span></span></div>
+  <p class="menu-foot">«La emoción permanece, aunque cambie el tiempo»</p>
+ </div>
+</section>
+
+<section id="rimas" class="content-screen">
+ <div class="content-wrap">
+  <button class="back" onclick="showScreen('menu')">← Volver al menú</button>
+  <h2>Rimas</h2>
+  <p class="intro">Lectura y análisis de la poesía de Gustavo Adolfo Bécquer.</p>
+
+  <div class="panel">
+   <h3>1. Análisis de los cuatro bloques</h3>
+   <h4>Rimas I–XI · Poesía y amor</h4>
+   <p>En este primer bloque, Bécquer presenta la poesía como una forma de expresar sentimientos e ideas que a veces no caben en las palabras. El amor aparece unido a la inspiración, la belleza y el deseo de encontrar a alguien capaz de comprender al poeta.</p>
+   <h4>Rimas XII–XXIX · La mujer y el amor ideal</h4>
+   <p>La mujer se representa como un ser idealizado, hermoso y casi perfecto. El amor aparece como una experiencia intensa que despierta ilusión, admiración y felicidad. En ocasiones, esa imagen de la mujer parece inalcanzable, como si perteneciera a un mundo ideal.</p>
+   <h4>Rimas XXX–LI · Las causas del desengaño</h4>
+   <p>El desengaño se provoca por la falta de comprensión entre los enamorados, el orgullo, las palabras hirientes, los reproches y la pérdida de confianza. También aparece cuando el amor idealizado no coincide con la realidad y cuando una de las dos personas deja de corresponder a la otra.</p>
+   <h4>Rimas LII–final · Sentimientos dominantes</h4>
+   <p>Predominan la soledad y el dolor por la pérdida del amor. También aparecen el miedo a la muerte, la angustia, la desesperación y el misterio. La naturaleza y los paisajes oscuros ayudan a expresar el estado de ánimo del poeta.</p>
+  </div>
+
+  <div class="panel">
+   <h3>2. Rimas de bloques distintos</h3>
+   <h4>Rima I · Bloque I–XI</h4>
+   <p><strong>Tema:</strong> el poeta siente que la poesía que lleva dentro no puede expresarse completamente con palabras.</p>
+   <p><strong>Símbolo o imagen principal:</strong> el himno, que representa la poesía interior y la inspiración que el poeta desea comunicar.</p>
+   <p><strong>Dos recursos expresivos:</strong> <em>Metáfora</em>: el «himno» representa la poesía que existe dentro del poeta. <em>Personificación</em>: la poesía se presenta como algo que puede vivir, crecer o expresarse, como si tuviera vida propia.</p>
+   <p><strong>Interpretación personal:</strong> creo que Bécquer quiere explicar que hay emociones tan profundas que resulta difícil expresarlas. El verso «Yo sé un himno gigante y extraño» transmite la existencia de una poesía que todavía no ha conseguido comunicar.</p>
+
+   <h4>Rima XXI · Bloque XII–XXIX</h4>
+   <p><strong>Tema:</strong> la persona amada se convierte en la propia definición de la poesía.</p>
+   <p><strong>Símbolo o imagen principal:</strong> la poesía funciona como símbolo de la belleza y de la persona amada.</p>
+   <p><strong>Dos recursos expresivos:</strong> <em>Interrogación retórica</em>: «¿Qué es poesía?» introduce la pregunta que organiza el poema y prepara la respuesta. <em>Metáfora</em>: al identificar a la persona amada con la poesía, el poeta expresa que para él ella representa la belleza y la inspiración.</p>
+   <p><strong>Interpretación personal:</strong> interpreto que el poeta no define la poesía con una explicación complicada, sino a través de alguien que le provoca una emoción especial. El verso «Poesía... eres tú» resume esa identificación.</p>
+
+   <h4>Rima XXX · Bloque XXX–LI</h4>
+   <p><strong>Tema:</strong> una relación amorosa termina por el orgullo y la falta de entendimiento entre los dos.</p>
+   <p><strong>Símbolo o imagen principal:</strong> las lágrimas representan el dolor que queda después de la discusión y la ruptura.</p>
+   <p><strong>Dos recursos expresivos:</strong> <em>Antítesis</em>: se contraponen las lágrimas de una persona y la actitud orgullosa de la otra. <em>Repetición</em>: la reiteración de la idea de que ninguno dio el paso para reconciliarse refuerza el arrepentimiento.</p>
+   <p><strong>Interpretación personal:</strong> pienso que la rima muestra cómo el orgullo puede impedir solucionar un problema. El verso «¡habló el orgullo y se enjugó su llanto!» refleja cómo el orgullo sustituye a la posibilidad de reconciliación.</p>
+
+   <h4>Rima LIII · Bloque LII–final</h4>
+   <p><strong>Tema:</strong> el poeta recuerda un amor perdido que, aunque pueda parecer que vuelve, nunca será igual.</p>
+   <p><strong>Símbolo o imagen principal:</strong> las golondrinas simbolizan el paso del tiempo y el regreso de la naturaleza, en contraste con el amor que no se repetirá.</p>
+   <p><strong>Dos recursos expresivos:</strong> <em>Anáfora</em>: la repetición de «Volverán» al comienzo de varias estrofas crea ritmo y destaca aquello que puede regresar. <em>Contraste</em>: se opone el regreso de las golondrinas y de otras experiencias al carácter irrepetible del amor vivido.</p>
+   <p><strong>Interpretación personal:</strong> creo que el poema habla de aceptar que algunas experiencias no se pueden recuperar. El verso «pero aquellas que el vuelo refrenaban» recuerda que no volverán las mismas golondrinas que compartieron aquel momento.</p>
+  </div>
+
+  <div class="panel">
+   <h3>3. Comentario literario completo · Rima LIII</h3>
+   <p><strong>Tema:</strong> la imposibilidad de recuperar un amor pasado, porque aunque la vida continúe y algunas cosas se repitan, aquella relación fue única.</p>
+   <p><strong>Voz poética:</strong> habla un yo poético que se dirige a una persona amada. No debe confundirse automáticamente con el autor real: es la voz que expresa los sentimientos dentro del poema.</p>
+   <p><strong>Situación emocional:</strong> el hablante recuerda una relación terminada. Siente nostalgia y tristeza, pero también afirma que la persona amada no volverá a vivir un amor como el que compartieron.</p>
+   <p><strong>Estructura:</strong> el poema se organiza en tres partes que comienzan con la repetición de «Volverán». En las dos primeras se presentan elementos de la naturaleza y del amor que pueden regresar; en la última se afirma que el amor vivido por los protagonistas no se repetirá.</p>
+   <p><strong>Métrica básica:</strong> está formada por seis estrofas de cuatro versos. Combina versos endecasílabos y heptasílabos, con rima asonante en los versos pares, característica de la silva arromanzada.</p>
+   <p><strong>Imágenes y símbolos:</strong> las golondrinas representan el regreso y el paso de las estaciones; las madreselvas evocan la naturaleza y la renovación; las palabras y miradas amorosas recuerdan la intimidad de la pareja. Estos elementos muestran que la naturaleza puede renovarse, pero no recuperar exactamente el pasado.</p>
+   <p><strong>Repeticiones:</strong> la anáfora de «Volverán» al comienzo de las estrofas crea musicalidad y marca el avance del poema. La repetición de la estructura ayuda a comparar lo que sí vuelve con lo que no volverá.</p>
+   <p><strong>Contrastes:</strong> se contraponen el ciclo de la naturaleza, que se repite, y la experiencia amorosa, que es irrepetible. También se enfrentan el futuro regreso de las cosas y la pérdida definitiva de aquel amor.</p>
+   <p><strong>Tono:</strong> melancólico, nostálgico y dolorido. El hablante recuerda con tristeza, pero expresa su convicción de que aquella relación no tendrá una segunda versión.</p>
+   <p><strong>Interpretación final:</strong> la rima transmite que el tiempo puede traer de vuelta paisajes, estaciones y situaciones parecidas, pero no puede devolver exactamente a las mismas personas ni las emociones de un momento pasado. Por eso el recuerdo del amor perdido resulta tan doloroso.</p>
+  </div>
+ </div>
+</section>
+
+<section id="leyendas" class="content-screen">
+ <div class="content-wrap">
+  <button class="back" onclick="showScreen('menu')">← Volver al menú</button>
+  <h2>Leyendas</h2>
+  <p class="intro">El misterio y lo sobrenatural dentro de la tradición romántica.</p>
+  <div class="panel">
+   <h3>Cómo construye Bécquer lo fantástico</h3>
+   <p>En sus leyendas, Bécquer mezcla lugares reales o reconocibles con sucesos sobrenaturales. Utiliza ambientes nocturnos, ruinas, bosques, sonidos extraños y creencias populares para crear una sensación de misterio. Los personajes suelen dejarse llevar por un deseo, una curiosidad o una obsesión, y a menudo ignoran advertencias que anticipan el peligro.</p>
+  </div>
+  <div class="panel">
+   <h3>Ficha de lectura · El monte de las ánimas</h3>
+   <h4>Resumen (8–10 líneas)</h4>
+   <p class="summary-lines">Alonso y Beatriz, primos, pasan la noche de difuntos en la ciudad de Soria.<br>
+   Durante la conversación, Alonso cuenta la historia del monte de las ánimas, un lugar relacionado con antiguos enfrentamientos y con las almas de los muertos.<br>
+   La leyenda advierte que, durante esa noche, nadie debería acercarse al monte.<br>
+   Beatriz, que va a regresar a su hogar, comenta que ha perdido una banda azul.<br>
+   Alonso, enamorado de ella, decide ir a buscarla a pesar del miedo y del peligro.<br>
+   Beatriz se queda esperando y durante la noche escucha ruidos que aumentan su temor.<br>
+   Al amanecer descubre la banda ensangrentada en su habitación y comprende que algo terrible ha ocurrido.<br>
+   Alonso no regresa: la historia da a entender que ha muerto en el monte.<br>
+   La leyenda termina con el destino sobrenatural de Beatriz, vencida por el terror de aquella noche.</p>
+   <h4>Personajes</h4>
+   <p><strong>Alonso:</strong> joven noble, enamorado de Beatriz, que se arriesga a entrar en el monte para recuperar la banda. <strong>Beatriz:</strong> joven orgullosa y caprichosa que pide a Alonso que busque la prenda. También aparece el narrador, que transmite la leyenda.</p>
+   <h4>Espacio</h4>
+   <p>La acción se sitúa en Soria, especialmente en el monte de las ánimas y en el palacio donde se alojan los personajes.</p>
+   <h4>Tiempo</h4>
+   <p>La historia ocurre durante la noche de difuntos, entre la tarde, la noche y la mañana siguiente. Esta fecha tradicional refuerza la atmósfera de miedo.</p>
+   <h4>Conflicto</h4>
+   <p>Alonso debe decidir si arriesgarse a entrar en el monte para recuperar la banda azul que Beatriz ha perdido. El deseo de agradarla y el orgullo de ella hacen que se enfrente a un peligro que conoce.</p>
+   <h4>Elemento fantástico</h4>
+   <p>La presencia de las ánimas y los sucesos sobrenaturales que parecen producirse en el monte durante la noche de difuntos.</p>
+   <h4>Dos recursos descriptivos</h4>
+   <p><strong>Adjetivación y detalles sensoriales:</strong> las referencias a la oscuridad, el frío, el silencio y los sonidos de la noche ayudan a que el lector imagine un ambiente inquietante. <strong>Contraste de luz y oscuridad:</strong> la noche amenazadora se opone a la llegada del amanecer, que no elimina el miedo, sino que revela sus consecuencias.</p>
+   <h4>Símbolo</h4>
+   <p>La banda azul simboliza el deseo de Beatriz y el sacrificio de Alonso. Una prenda aparentemente insignificante desencadena una decisión que termina de forma trágica.</p>
+   <h4>Valoración personal</h4>
+   <p>Me parece una leyenda interesante porque Bécquer consigue crear tensión sin mostrarlo todo directamente: utiliza los ruidos, la oscuridad y la espera para mantener el misterio. También transmite que el orgullo y los deseos pueden llevar a tomar decisiones peligrosas. El final resulta impactante porque la historia deja una sensación de miedo y tristeza.</p>
+  </div>
+ </div>
+</section>
+
+<section id="becquer" class="content-screen">
+ <div class="content-wrap"><button class="back" onclick="showScreen('menu')">← Volver al menú</button>
+ <h2>Bécquer hoy</h2><p class="intro">Los sentimientos no entienden de épocas.</p><div class="becquer-portrait">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Gustavo%20Adolfo%20B%C3%A9cquer%2C%20by%20his%20brother%20Valeriano%20%281862%29.jpg" alt="Retrato de Gustavo Adolfo Bécquer pintado por su hermano Valeriano en 1862">
+   <p>Retrato de Gustavo Adolfo Bécquer, pintado por su hermano Valeriano (1862). <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Gustavo_Adolfo_B%C3%A9cquer,_by_his_brother_Valeriano_(1862).jpg" target="_blank" rel="noopener">Imagen de dominio público · Wikimedia Commons</a>.</p>
+  </div>
+ <div class="panel"><h3>La rima elegida</h3><p>He elegido la Rima LIII, una de las composiciones más conocidas de Gustavo Adolfo Bécquer. En ella, el poeta expresa la tristeza que produce perder un amor que considera único.</p><div class="quote">«Volverán las oscuras golondrinas»</div><p>A través de la naturaleza y de los recuerdos, Bécquer transmite que algunas experiencias pueden repetirse, pero nunca serán exactamente iguales.</p></div>
+ <div class="panel"><h3>Interpretación personal</h3><p>La Rima LIII representa el dolor de perder a una persona especial y comprender que, aunque el tiempo pase, algunas experiencias no pueden repetirse. El poeta utiliza las golondrinas como símbolo del regreso, pero también explica que aquel amor que vivió fue único.</p><p>Este sentimiento sigue presente en 2026. Podemos conocer personas a través de las redes sociales, hablar constantemente por mensajes y compartir recuerdos mediante fotografías, pero eso no garantiza que una relación dure para siempre. A veces, alguien que antes formaba parte de nuestra vida termina convirtiéndose solamente en un recuerdo.</p><p>Creo que su mensaje sigue siendo importante porque nos recuerda que debemos valorar a las personas y los momentos que vivimos con ellas, ya que cada experiencia tiene algo irrepetible.</p></div>
+ <div class="panel"><h3>Una emoción en la música actual</h3><p><strong>«Si No Estás» – Íñigo Quintero.</strong> Ambas obras comparten la importancia de una persona ausente y los sentimientos que deja su ausencia. Bécquer recuerda un amor pasado y expresa que nunca volverá a ser igual; la canción transmite vacío y confusión ante la ausencia de alguien importante.</p><p>La comparación demuestra que, aunque hayan pasado casi dos siglos, seguimos experimentando emociones parecidas.</p></div>
+ <div class="panel"><h3>Reflexión final</h3><p>El Romanticismo no pertenece solamente al pasado. Sus emociones siguen apareciendo en canciones, películas y relaciones actuales. La forma de comunicarnos ha cambiado, pero el amor, la nostalgia y la tristeza siguen formando parte de nuestras vidas.</p></div>
+ <div class="panel"><h3>Fuentes</h3><p>Gustavo Adolfo Bécquer: Rima LIII. · Íñigo Quintero: «Si No Estás». · Fotografía de portada: Unsplash.</p></div>
+ </div>
+</section>
+<footer>UNA EMOCIÓN ROMÁNTICA 2026 · Proyecto de Lengua Castellana y Literatura</footer>
+<script>
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.content-screen').forEach(s=>s.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target) target.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
